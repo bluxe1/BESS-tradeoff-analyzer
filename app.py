@@ -145,7 +145,7 @@ else:
     col5.metric("Cost per Usable kWh (USD/kWh)", f'${costs_per_usable_kWh[topmodel]:.2f}')
 
     #make figure displaying ranking weights
-    fig_weights, ax = plt.subplots(figsize=(5,5))
+    fig_weights, ax = plt.subplots(figsize=(3,3))
 
     labels = list(assumptions_dict.values())[-4:]
     labels = [str(label) + "%" for label in labels]
