@@ -144,6 +144,7 @@ else:
     col4.metric("Excess Energy Capacity (%)", f'{excess_energy_demand_percentages[topmodel]:.2f}%')
     col5.metric("Cost per Usable kWh (USD/kWh)", f'${costs_per_usable_kWh[topmodel]:.2f}')
 
+    st.divider()
     #make figure displaying ranking weights
     fig_weights, ax = plt.subplots(figsize=(3,3))
 
@@ -173,13 +174,14 @@ else:
     ax.legend()
     fig_breakdown.tight_layout()
 
-    col1, col2 = st.columns([1,2])
+    col1, col2 = st.columns([1,2], gap="medium")
 
     col1.pyplot(fig_weights)
     col2.pyplot(fig_breakdown)
     plt.close(fig_breakdown)
     plt.close(fig_weights)
 
+    st.divider()
 
 if len(feasible_models) == 0:
     st.write("No feasible battery models found based on the provided requirements.")
