@@ -11,8 +11,7 @@ https://bess-tradeoff-analyzer.streamlit.app/
 
 ## Sample Output
 ### Homepage:
-<img width="2478" height="1478" alt="image" src="https://github.com/user-attachments/assets/96acbb38-8dc3-4a7c-84c0-99df4a4a618c" />
-
+<img width="2870" height="1494" alt="image" src="https://github.com/user-attachments/assets/f75815c5-29ab-43e3-b0ae-766c97d62efe" />
 ## Key Features
 The model outputs recommended systems based on computational analysis of engineering factors and user-selected ranking criteria weights. It screens for system feasibility (ie. Does it support the required voltage and frequency? Does the number of required units exceed the maximum supported quantity in parallel for off-grid operation?). Systems that require more information to verify feasibility are marked as "conditionally feasible". Weighted ranking is based on minimizing four factors: total estimated cost, excess usable energy capacity, number of units, and cost per usable kWh. Selected weights must sum to 100%. AI generated analysis is incorporated to provide additional decision support, namely by highlighting potential engineering trade-offs and providing recommendations.
 
