@@ -6,6 +6,9 @@ Often times engineers must compare different configurations and solutions, each 
 
 Initial development will focus on battery energy storage selection (BESS) to demonstrate functionality. The case study is based on previously developed microgrid design for Kayabwe Ward, Uganda. Please reference my engineering portfolio for further details on my microgrid report!
 
+## Live Demo
+https://bess-tradeoff-analyzer.streamlit.app/ 
+
 ## Key Features
 The model outputs recommended systems based on computational analysis of engineering factors and user-selected ranking criteria weights. It screens for system feasibility (ie. Does it support the required voltage and frequency? Does the number of required units exceed the maximum supported quantity in parallel for off-grid operation?). Systems that require more information to verify feasibility are marked as "conditionally feasible". Weighted ranking is based on minimizing four factors: total estimated cost, excess usable energy capacity, number of units, and cost per usable kWh. Selected weights must sum to 100%. AI generated analysis is incorporated to provide additional decision support, namely by highlighting potential engineering trade-offs and providing recommendations.
 
