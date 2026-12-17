@@ -157,7 +157,27 @@ else:
     ax.set_title("Ranking Criteria Weights")
     ax.legend(legend_labels, loc="upper center", bbox_to_anchor = (0.5, -0.05))
 
-    st.pyplot(fig_weights)
+
+    fig_breakdown, ax = plt.subplots(figsize=(8,5))
+
+    ax.barh(pot_feasible_models_list, ranked_cost_scores_list, label = "Estimated cost", color = colors[0])
+    ax.barh(pot_feasible_models_list, ranked_energy_cap_scores_list, left = ranked_cost_scores_list, label = "Excess energy capacity", color = colors[1])
+    ax.barh(pot_feasible_models_list, ranked_numb_units_scores_list, left = np.array(ranked_cost_scores_list) + np.array(ranked_energy_cap_scores_list), label = "Number of units", color = colors[2])
+    ax.barh(pot_feasible_models_list, ranked_cost_per_kWh_scores_list, left = np.array(ranked_cost_scores_list) + np.array(ranked_numb_units_scores_list) + np.array(ranked_energy_cap_scores_list), label = "Cost per usable kWh", color = colors[3])
+
+    ax.set_xlim(0, 100)
+    ax.axhline(y=len(feasible_models_list)-0.5, color="lightgray", linewidth=0.8)
+    ax.set_xlabel("Weighted Score (out of 100)")
+    ax.set_title("Weighted Score Breakdown")
+    ax.invert_yaxis()
+    ax.legend()
+    fig_breakdown.tight_layout()
+
+    col1, col2 = st.columns([1,2])
+
+    col1.pyplot(fig_weights)
+    col2.pyplot(fig_breakdown)
+    plt.close(fig_breakdown)
     plt.close(fig_weights)
 
 
@@ -188,22 +208,7 @@ else:
 
     st.dataframe(df, hide_index=True)
 
-    fig_breakdown, ax = plt.subplots(figsize=(8,5))
 
-    ax.barh(pot_feasible_models_list, ranked_cost_scores_list, label = "Estimated cost", color = colors[0])
-    ax.barh(pot_feasible_models_list, ranked_energy_cap_scores_list, left = ranked_cost_scores_list, label = "Excess energy capacity", color = colors[1])
-    ax.barh(pot_feasible_models_list, ranked_numb_units_scores_list, left = np.array(ranked_cost_scores_list) + np.array(ranked_energy_cap_scores_list), label = "Number of units", color = colors[2])
-    ax.barh(pot_feasible_models_list, ranked_cost_per_kWh_scores_list, left = np.array(ranked_cost_scores_list) + np.array(ranked_numb_units_scores_list) + np.array(ranked_energy_cap_scores_list), label = "Cost per usable kWh", color = colors[3])
-
-    ax.set_xlim(0, 100)
-    ax.axhline(y=len(feasible_models_list)-0.5, color="lightgray", linewidth=0.8)
-    ax.set_xlabel("Weighted Score (out of 100)")
-    ax.set_title("Weighted Score Breakdown")
-    ax.invert_yaxis()
-    ax.legend()
-    fig_breakdown.tight_layout()
-
-    st.pyplot(fig_breakdown)
 
 if len(ranked_conditionally_feasible_scores) == 0:
     st.write("No conditionally feasible battery models found based on the provided requirements.")
